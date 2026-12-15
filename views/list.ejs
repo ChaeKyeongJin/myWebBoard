@@ -4,10 +4,72 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>게시판</title>
+    <style>
+        body {
+            margin: 30px;
+            background-color: #f2f5f6;
+            color: #263640;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            color: #173b4d;
+        }
+
+        .board-list {
+            width: 100%;
+        }
+
+        .board-list th {
+            padding: 12px;
+            background-color: #173b4d;
+            color: white;
+            text-align: left;
+        }
+
+        .board-list td {
+            padding: 16px 12px;
+            background-color: white;
+            border-bottom: 2px solid #d5dee1;
+        }
+
+        .board-list .my-post td {
+            background-color: #e5f1eb;
+        }
+
+        a {
+            color: #173b4d;
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: #17624f;
+            text-decoration: underline;
+        }
+
+        .write-button {
+            margin-top: 10px;
+            padding: 10px 16px;
+            border: 0;
+            background-color: #17624f;
+            color: white;
+            font-size: 14px;
+        }
+
+        .page-table {
+            width: 100%;
+            margin-top: 12px;
+        }
+
+        .page-table td {
+            padding: 8px;
+        }
+    </style>
 </head>
 <body>
     <h1>게시판</h1>
-    <table>
+    <p>연한 초록색으로 표시된 글은 <%= userid %>님이 작성한 게시글입니다.</p>
+    <table class="board-list">
         <tr>
             <th>번호</th>
             <th>작성자</th>
@@ -17,21 +79,25 @@
         </tr>
         <% for(let i = 0; i < rows.length ; i++) {
             let row = rows[i];
+            let isMine = row.userid === userid;
         %>
-        <tr>
+        <tr class="<%= isMine ? 'my-post' : '' %>">
             <td><%= row.idx %></td>
             <td><%= row.userid %></td>
-            <td><a href="/board/view/<%= row.idx %>"><%= row.title %></a></td>
+            <td>
+                <a href="/board/view/<%= row.idx %>?page=<%= page %>"><%= row.title %></a>
+            </td>
             <td><%= row.reg_date %></td>
             <td><%= row.hit %></td>
         </tr>
         <% } %>
     </table>
+    <button class="write-button" type="button" onclick="location.href='/board/write'">글쓰기</button>
     <%
         let prev = Number(page)-1;
         let next = Number(page)+1;
     %>
-    <table>
+    <table class="page-table">
         <tr>
             <td width="33%">
                 <% if( prev >= 0 ) { %>
